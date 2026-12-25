@@ -1,10 +1,10 @@
-# Pengukur Size
+# Fri Size
 
 Lihat ukuran folder langsung di samping File Explorer, tanpa membuka Properties satu per satu.
 
-**[Unduh PengukurSize-Setup.exe](https://github.com/agentmainfrihandhika-cloud/pengukur-size/releases/latest/download/PengukurSize-Setup.exe)** (gratis, untuk Windows 10 dan 11 versi 64-bit)
+**[Unduh FriSize-Setup.exe](https://github.com/agentmainfrihandhika-cloud/fri-size/releases/latest/download/FriSize-Setup.exe)** (gratis, untuk Windows 10 dan 11 versi 64-bit)
 
-![Panel Pengukur Size menampilkan ukuran isi sebuah folder](docs/panel.png)
+![Panel Fri Size menampilkan ukuran isi sebuah folder](docs/panel.png)
 
 ## Yang bisa dilakukan
 
@@ -19,7 +19,7 @@ Lihat ukuran folder langsung di samping File Explorer, tanpa membuka Properties 
 2. Klik **Pasang**, lalu **Buka sekarang**.
 3. Buka folder apa pun di File Explorer.
 
-Tidak perlu hak administrator. Untuk menghapus, buka **Settings > Apps > Pengukur Size > Uninstall**.
+Tidak perlu hak administrator. Untuk menghapus, buka **Settings > Apps > Fri Size > Uninstall**.
 
 > **Muncul "Windows protected your PC"?** Installer ini belum memakai tanda tangan digital berbayar, jadi Windows memberi peringatan. Klik **More info**, lalu **Run anyway**. Kalau ragu, kode sumbernya bisa kamu baca dan build sendiri.
 
@@ -50,4 +50,4 @@ Tidak perlu Visual Studio. Compiler C# bawaan Windows sudah cukup:
 powershell -ExecutionPolicy Bypass -File build.ps1
 ```
 
-Hasilnya `PengukurSize.exe` (aplikasi) dan `PengukurSize-Setup.exe` (installer).
+Hasilnya `FriSize.exe` (aplikasi) dan `FriSize-Setup.exe` (installer).

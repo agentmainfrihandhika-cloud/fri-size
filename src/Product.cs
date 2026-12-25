@@ -4,21 +4,21 @@ using System.IO;
 using System.Reflection;
 using System.Threading;
 
-[assembly: AssemblyProduct("Pengukur Size")]
-[assembly: AssemblyVersion(PengukurSize.Product.Version)]
+[assembly: AssemblyProduct("Fri Size")]
+[assembly: AssemblyVersion(FriSize.Product.Version)]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8", FrameworkDisplayName = ".NET Framework 4.8")]
 
-namespace PengukurSize
+namespace FriSize
 {
     /// <summary>Hal yang harus sama antara aplikasi dan installer-nya.</summary>
     static class Product
     {
-        public const string Version = "1.1.0.0";
-        public const string Title = "Pengukur Size";
-        public const string ExeName = "PengukurSize.exe";
-        public const string IniName = "PengukurSize.ini";
-        public const string OpenSignal = "PengukurSize.Buka", QuitSignal = "PengukurSize.Keluar";
-        public const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\PengukurSize";
+        public const string Version = "1.2.0.0";
+        public const string Title = "Fri Size";
+        public const string ExeName = "FriSize.exe";
+        public const string IniName = "FriSize.ini";
+        public const string OpenSignal = "FriSize.Buka", QuitSignal = "FriSize.Keluar";
+        public const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\FriSize";
 
         public static string InstallDir
         {
@@ -44,7 +44,7 @@ namespace PengukurSize
         {
             Signal(QuitSignal);
             int me = Process.GetCurrentProcess().Id, session = Process.GetCurrentProcess().SessionId;
-            foreach (Process p in Process.GetProcessesByName("PengukurSize"))
+            foreach (Process p in Process.GetProcessesByName("FriSize"))
                 using (p)
                     if (p.Id != me && p.SessionId == session && !p.WaitForExit(6000)) return false;
             return true;

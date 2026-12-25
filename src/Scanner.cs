@@ -6,7 +6,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Threading;
 
-namespace PengukurSize
+namespace FriSize
 {
     /// <summary>Hasil hitung satu folder. Size/Files/Denied terus bertambah selama pemindaian.</summary>
     public sealed class FolderNode

@@ -17,9 +17,9 @@ using System.Windows.Media;
 using System.Windows.Threading;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("Pengukur Size")]
+[assembly: AssemblyTitle("Fri Size")]
 
-namespace PengukurSize
+namespace FriSize
 {
     public sealed class Row : INotifyPropertyChanged
     {

@@ -9,9 +9,9 @@ using System.Windows.Markup;
 using System.Windows.Media;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("Pasang Pengukur Size")]
+[assembly: AssemblyTitle("Pasang Fri Size")]
 
-namespace PengukurSize
+namespace FriSize
 {
     static class Setup
     {
@@ -25,7 +25,7 @@ namespace PengukurSize
             string problem = Problem();
             if (problem != null)
             {
-                if (!quiet) MessageBox.Show(problem, "Pasang Pengukur Size", MessageBoxButton.OK, MessageBoxImage.Warning);
+                if (!quiet) MessageBox.Show(problem, "Pasang Fri Size", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return 2;
             }
             if (!quiet) { new Application().Run(BuildWindow()); return 0; }
@@ -48,8 +48,9 @@ namespace PengukurSize
         static string Install(bool auto, bool desktop)
         {
             if (!Product.StopRunning())
-                throw new InvalidOperationException("Pengukur Size masih berjalan. Klik kanan ikonnya di dekat jam, pilih Keluar, lalu coba lagi.");
+                throw new InvalidOperationException("Fri Size masih berjalan. Klik kanan ikonnya di dekat jam, pilih Keluar, lalu coba lagi.");
 
+            RemoveOldName();
             string dir = Product.InstallDir, exe = Path.Combine(dir, Product.ExeName);
             Directory.CreateDirectory(dir);
             byte[] data;
@@ -77,6 +78,13 @@ namespace PengukurSize
             return exe;
         }
 
+        /// <summary>Sampai versi 1.1.0 aplikasi ini bernama Pengukur Size; hapus lewat uninstaller-nya sendiri.</summary>
+        static void RemoveOldName()
+        {
+            string dir = Path.Combine(Path.GetDirectoryName(Product.InstallDir), "Pengukur Size"), exe = Path.Combine(dir, "PengukurSize.exe");
+            if (!File.Exists(exe)) return;
+            using (Process p = Process.Start(exe, "--uninstall --diam")) p.WaitForExit(15000);
+        }
         static void Write(string path, byte[] data)
         {
             for (int attempt = 1; ; attempt++)

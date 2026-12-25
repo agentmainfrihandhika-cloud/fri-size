@@ -7,14 +7,14 @@ using System.Windows;
 using Microsoft.Win32;
 using Forms = System.Windows.Forms;
 
-namespace PengukurSize
+namespace FriSize
 {
     /// <summary>Daftar "nyala bersama Windows" milik pengguna ini (tanpa perlu administrator).</summary>
     static class Autostart
     {
         const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
         const string ApprovedKey = @"Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run";
-        const string Name = "PengukurSize";
+        const string Name = "FriSize";
 
         static string Command { get { return "\"" + Assembly.GetExecutingAssembly().Location + "\" --tray"; } }
 
@@ -71,7 +71,7 @@ namespace PengukurSize
         {
             using (Stream s = Assembly.GetExecutingAssembly().GetManifestResourceStream("app.ico"))
                 icon.Icon = new Icon(s, Forms.SystemInformation.SmallIconSize);
-            icon.Text = "Pengukur Size";
+            icon.Text = "Fri Size";
 
             Forms.ToolStripMenuItem show = new Forms.ToolStripMenuItem("Buka panel");
             show.Font = new Font(show.Font, System.Drawing.FontStyle.Bold);
@@ -94,7 +94,7 @@ namespace PengukurSize
             icon.Visible = true;
         }
 
-        public void Say(string text) { icon.ShowBalloonTip(5000, "Pengukur Size", text, Forms.ToolTipIcon.None); }
+        public void Say(string text) { icon.ShowBalloonTip(5000, "Fri Size", text, Forms.ToolTipIcon.None); }
 
         public void Dispose() { icon.Visible = false; icon.Dispose(); }
     }
@@ -109,7 +109,7 @@ namespace PengukurSize
             if (arg == "--uninstall") { Uninstall.Run(args.Length > 1 && args[1] == "--diam"); return; }
 
             bool first;
-            using (Mutex m = new Mutex(true, "PengukurSize.Satu", out first))
+            using (Mutex m = new Mutex(true, "FriSize.Satu", out first))
             {
                 if (!first)
                 {

@@ -1,4 +1,4 @@
-# Membuat PengukurSize.exe dan PengukurSize-Setup.exe (installer) memakai compiler C# bawaan Windows (tidak perlu instal apa pun).
+# Membuat FriSize.exe dan FriSize-Setup.exe (installer) memakai compiler C# bawaan Windows (tidak perlu instal apa pun).
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $src = Join-Path $root 'src'
@@ -41,8 +41,8 @@ if (-not (Test-Path $ico)) {
 }
 
 $net = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319'
-$exe = Join-Path $root 'PengukurSize.exe'
-$running = Get-Process PengukurSize -ErrorAction SilentlyContinue
+$exe = Join-Path $root 'FriSize.exe'
+$running = Get-Process FriSize -ErrorAction SilentlyContinue
 if ($running) { & $exe --keluar; $running | Wait-Process -Timeout 10 } # file .exe terkunci selama aplikasi berjalan
 $common = '/nologo', '/codepage:65001', '/target:winexe', '/platform:x64', '/unsafe', '/optimize', '/warn:4',
     "/win32icon:$ico", "/win32manifest:$src\app.manifest",
@@ -53,8 +53,8 @@ $common = '/nologo', '/codepage:65001', '/target:winexe', '/platform:x64', '/uns
     "$src\Product.cs" "$src\Scanner.cs" "$src\Shell.cs" "$src\App.cs" "$src\Tray.cs" "$src\Uninstall.cs"
 if ($LASTEXITCODE -ne 0) { throw 'Build aplikasi gagal.' }
 
-$setup = Join-Path $root 'PengukurSize-Setup.exe'
-& "$net\csc.exe" $common "/out:$setup" "/resource:$src\setup.xaml,setup.xaml" "/resource:$exe,PengukurSize.exe" `
+$setup = Join-Path $root 'FriSize-Setup.exe'
+& "$net\csc.exe" $common "/out:$setup" "/resource:$src\setup.xaml,setup.xaml" "/resource:$exe,FriSize.exe" `
     "$src\Product.cs" "$src\Setup.cs"
 if ($LASTEXITCODE -ne 0) { throw 'Build installer gagal.' }
 Write-Host "Jadi: $exe"
